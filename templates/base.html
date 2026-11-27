@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EventMate{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                EventMate
+            </div>
+
+            <ul class="nav-links">
+
+                <li><a href="/">Home</a></li>
+
+                <li><a href="/events">Events</a></li>
+
+                <li><a href="/about">About Us</a></li>
+
+                 <li><a href="/contact">Contact Us</a></li>
+
+                {% if session.get("user_id") %}
+
+                    <li>
+                        Welcome, {{ session.get("full_name") }}
+                    </li>
+
+                   {% if session.get("role") == "admin" %}
+                 <li>
+           <a href="/admin-dashboard">Dashboard</a>
+        </li>
+    {% endif %}
+
+
+
+
+
+
+                    <li><a href="/my-bookings">My Bookings</a></li>
+
+                    <li><a href="/logout">Logout</a></li>
+
+                {% else %}
+
+                    <li><a href="/login">Login</a></li>
+
+                    <li><a href="/register">Register</a></li>
+
+                {% endif %}
+
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Floating EventMate Chatbot -->
+    <div class="chatbot-widget">
+
+        <button type="button" id="chatbotToggle" class="chatbot-toggle">
+            💬
+        </button>
+
+        <div class="chatbot-popup" id="chatbotPopup">
+
+            <div class="chatbot-container">
+
+                <div class="chatbot-header">
+                    <div>
+                        <h2>EventMate</h2>
+                        <p>Your Smart Event Guide</p>
+                    </div>
+
+                    <button type="button" id="chatbotClose">✕</button>
+                </div>
+
+                <div class="chatbot-messages" id="chatMessages">
+
+                    <div class="bot-message">
+                        Hello! Welcome to EventMate. How can I help you with events today?
+                    </div>
+
+                </div>
+
+                <div class="chatbot-input-area">
+
+                    <input
+                        type="text"
+                        id="userMessage"
+                        placeholder="Ask me about events..."
+                    >
+
+                    <button type="button" id="sendButton">
+                        Send
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Chatbot JavaScript -->
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const toggle = document.getElementById("chatbotToggle");
+        const popup = document.getElementById("chatbotPopup");
+        const close = document.getElementById("chatbotClose");
+
+        if (toggle && popup && close) {
+
+            toggle.addEventListener("click", function () {
+                popup.classList.toggle("chatbot-open");
+            });
+
+            close.addEventListener("click", function () {
+                popup.classList.remove("chatbot-open");
+            });
+
+        }
+
+    });
+    </script>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 EventMate | Your Smart Event Guide
+        </p>
+
+    </footer>
+
+</body>
+</html>

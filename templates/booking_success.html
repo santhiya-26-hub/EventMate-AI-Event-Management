@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmed | EventAI{% endblock %}
+
+{% block content %}
+
+<style>
+.confirmation-container {
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    background: #e8f8ee;
+    color: #20a45b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 20px;
+}
+
+.confirmation-container h1 {
+    color: #20a45b;
+    margin-bottom: 10px;
+}
+
+.confirmation-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.ticket-details {
+    background: #f7f8fc;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.ticket-details h2 {
+    color: #222;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.detail-row span:first-child {
+    color: #666;
+}
+
+.detail-row span:last-child {
+    font-weight: 600;
+    color: #222;
+    text-align: right;
+}
+
+.total-amount {
+    color: #5b45d6 !important;
+    font-size: 22px;
+}
+
+.confirmation-actions {
+    margin-top: 30px;
+}
+
+.confirmation-actions a {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #5b45d6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.confirmation-actions a:hover {
+    background: #4432ad;
+}
+</style>
+
+<div class="confirmation-container">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Booking Confirmed!</h1>
+
+    <p class="confirmation-subtitle">
+        Your event booking was completed successfully.
+    </p>
+
+    <div class="ticket-details">
+
+        <h2>{{ event.event_name }}</h2>
+
+        <div class="detail-row">
+            <span>Event Date</span>
+            <span>{{ event.event_date }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Event Time</span>
+            <span>{{ event.event_time }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Location</span>
+            <span>{{ event.location }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Number of Tickets</span>
+            <span>{{ tickets }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Ticket Price</span>
+            <span>₹{{ event.ticket_price }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Total Amount</span>
+            <span class="total-amount">
+                ₹{{ "%.2f"|format(total_amount) }}
+            </span>
+        </div>
+
+    </div>
+
+    <div class="confirmation-actions">
+        <a href="{{ url_for('events') }}">
+            Back to Events
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

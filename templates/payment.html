@@ -1,0 +1,142 @@
+
+{% extends "base.html" %}
+
+{% block title %}Demo Payment | EventMate{% endblock %}
+
+{% block content %}
+
+<style>
+.payment-container {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.payment-container h1 {
+    text-align: center;
+    color: #5b45d6;
+}
+
+.demo-notice {
+    background: #fff4d6;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 20px 0;
+    color: #805900;
+    text-align: center;
+}
+
+.payment-details {
+    background: #f7f8fc;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.payment-option {
+    display: block;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.payment-option:hover {
+    border-color: #5b45d6;
+}
+
+.pay-button {
+    width: 100%;
+    padding: 14px;
+    background: #5b45d6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+</style>
+
+<div class="payment-container">
+
+    <h1>Payment Details</h1>
+
+    <div class="demo-notice">
+        <strong>DEMO PAYMENT ONLY</strong><br>
+        No real money will be deducted.
+    </div>
+
+    <div class="payment-details">
+
+        <h3>{{ booking.event_name }}</h3>
+
+        <p>
+            Number of Tickets:
+            <strong>{{ booking.number_of_tickets }}</strong>
+        </p>
+
+        <p>
+            Total Amount:
+            <strong>₹{{ "%.2f"|format(booking.total_amount) }}</strong>
+        </p>
+
+    </div>
+
+    <form method="POST">
+
+        <h3>Select Payment Method</h3>
+
+        <label class="payment-option">
+            <input type="radio" name="payment_method"
+                   value="UPI" required>
+            UPI
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment_method"
+                   value="Debit Card">
+            Debit Card
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment_method"
+                   value="Credit Card">
+            Credit Card
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment_method"
+                   value="Net Banking">
+            Net Banking
+        </label>
+
+        <hr>
+
+        <h3>Demo Payment Result</h3>
+
+        <label class="payment-option">
+            <input type="radio" name="demo_result"
+                   value="success" required>
+            Simulate Successful Payment
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="demo_result"
+                   value="failure">
+            Simulate Failed Payment
+        </label>
+
+        <button type="submit" class="pay-button">
+            Pay Now
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

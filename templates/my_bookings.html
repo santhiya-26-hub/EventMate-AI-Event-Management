@@ -1,0 +1,305 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Bookings | EventAI{% endblock %}
+
+{% block content %}
+
+<style>
+    .my-bookings-section {
+        max-width: 1050px;
+        margin: 30px auto;
+        padding: 15px 20px;
+    }
+
+    .my-bookings-section h1 {
+        margin-bottom: 6px;
+        font-size: 28px;
+    }
+
+    .booking-description {
+        color: #666;
+        margin-bottom: 22px;
+    }
+
+    .booking-card {
+        background: #fff;
+        padding: 18px 22px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        border: 1px solid #eee;
+    }
+
+    .booking-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .booking-card-header h2 {
+        font-size: 20px;
+        margin: 0;
+        color: #29234a;
+    }
+
+    .booking-status {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: capitalize;
+    }
+
+    .status-confirmed {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-cancelled {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .booking-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 25px;
+        margin-bottom: 16px;
+    }
+
+    .booking-detail {
+        font-size: 14px;
+        color: #555;
+        margin: 0;
+    }
+
+    .booking-detail strong {
+        color: #29234a;
+    }
+
+    .booking-card-footer {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-top: 1px solid #eee;
+        padding-top: 13px;
+    }
+
+    .cancel-booking-btn {
+        padding: 9px 16px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .cancel-booking-btn:hover {
+        background: #bd2130;
+    }
+
+    .retry-payment-btn {
+        display: inline-block;
+        padding: 9px 16px;
+        background: #5b45d6;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 13px;
+    }
+
+    .retry-payment-btn:hover {
+        background: #4532b5;
+    }
+
+    .cancelled-message {
+        color: #dc3545;
+        font-size: 13px;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    .explore-events-btn {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 11px 20px;
+        background: #5b45d6;
+        color: white;
+        text-decoration: none;
+        border-radius: 7px;
+    }
+
+    .booking-alert {
+        padding: 10px 14px;
+        border-radius: 7px;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+        .my-bookings-section {
+            padding: 12px;
+            margin: 15px auto;
+        }
+
+        .booking-details {
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .booking-card {
+            padding: 15px;
+        }
+
+        .booking-card-header h2 {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<section class="my-bookings-section">
+
+    <h1>My Bookings</h1>
+    <p class="booking-description">
+        View your event booking history and ticket details.
+    </p>
+
+    {% if request.args.get('cancellation') == 'success' %}
+        <p class="booking-alert" style="background:#d4edda;color:#155724;">
+            Booking cancelled successfully!
+        </p>
+    {% elif request.args.get('cancellation') == 'already' %}
+        <p class="booking-alert" style="background:#fff3cd;color:#856404;">
+            This booking is already cancelled or cannot be cancelled.
+        </p>
+    {% elif request.args.get('cancellation') == 'not_found' %}
+        <p class="booking-alert" style="background:#f8d7da;color:#721c24;">
+            Booking not found.
+        </p>
+    {% endif %}
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+        <div class="booking-card">
+
+            <div class="booking-card-header">
+
+                <h2>{{ booking.event_name }}</h2>
+
+                <span class="booking-status
+                    {% if booking.booking_status|lower == 'confirmed' %}
+                        status-confirmed
+                    {% elif booking.booking_status|lower == 'cancelled' %}
+                        status-cancelled
+                    {% else %}
+                        status-pending
+                    {% endif %}">
+                    {{ booking.booking_status }}
+                </span>
+
+            </div>
+
+            <div class="booking-details">
+
+                <p class="booking-detail">
+                    <strong>Booking ID:</strong> #{{ booking.booking_id }}
+                </p>
+
+                <p class="booking-detail">
+                    <strong>Event Date:</strong> {{ booking.event_date }}
+                </p>
+
+                <p class="booking-detail">
+                    <strong>Event Time:</strong> {{ booking.event_time }}
+                </p>
+
+                <p class="booking-detail">
+                    <strong>Location:</strong> {{ booking.location }}
+                </p>
+
+                <p class="booking-detail">
+                    <strong>Tickets:</strong> {{ booking.number_of_tickets }}
+                </p>
+
+                <p class="booking-detail">
+                    <strong>Total Amount:</strong> ₹{{ booking.total_amount }}
+                </p>
+
+                <p class="booking-detail">
+                    <strong>Booking Date:</strong> {{ booking.booking_date }}
+                </p>
+
+            </div>
+
+            <div class="booking-card-footer">
+
+                {% if booking.booking_status|lower == 'pending' %}
+
+                    <a href="{{ url_for('payment', booking_id=booking.booking_id) }}"
+                       class="retry-payment-btn">
+                        Retry Payment
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}"
+                          onsubmit="return confirm('Are you sure you want to cancel this pending booking?');">
+
+                        <button type="submit" class="cancel-booking-btn">
+                            Cancel Booking
+                        </button>
+
+                    </form>
+
+                {% elif booking.booking_status|lower == 'confirmed' %}
+
+                    <form method="POST"
+                          action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}"
+                          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                        <button type="submit" class="cancel-booking-btn">
+                            Cancel Booking
+                        </button>
+
+                    </form>
+
+                {% elif booking.booking_status|lower == 'cancelled' %}
+
+                    <p class="cancelled-message">
+                        This booking has been cancelled.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not booked any events yet.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('events') }}" class="explore-events-btn">
+        Explore Events
+    </a>
+
+</section>
+
+{% endblock %}

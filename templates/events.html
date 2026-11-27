@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Explore Events | EventAI{% endblock %}
+
+{% block content %}
+
+<section class="events-section">
+
+    <h1>Explore Upcoming Events</h1>
+
+    <p>Discover exciting events and find your next experience!</p>
+
+    {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('add_event') }}" class="btn">
+            + Add New Event
+        </a>
+    {% endif %}
+
+    <div class="event-container">
+
+        {% for event in events %}
+
+        <div class="event-card compact-event-card">
+
+            {% if event.image_url %}
+                <img src="{{ event.image_url }}"
+                     alt="{{ event.event_name }}">
+            {% endif %}
+
+            <h2>{{ event.event_name }}</h2>
+
+            <p>{{ event.description }}</p>
+
+            <p><strong>Category:</strong> {{ event.category }}</p>
+
+            <p><strong>Date:</strong> {{ event.event_date }}</p>
+
+            <p><strong>Time:</strong> {{ event.event_time }}</p>
+
+            <p><strong>Location:</strong> {{ event.location }}</p>
+
+            <p><strong>Ticket Price:</strong> ₹{{ event.ticket_price }}</p>
+
+            <p><strong>Available Seats:</strong> {{ event.available_seats }}</p>
+
+            {% if session.get('role') == 'admin' %}
+
+    {% if event.status == 'Active' %}
+        <form action="{{ url_for('cancel_event', event_id=event.event_id) }}"
+              method="POST">
+
+            <button type="submit" class="btn"
+                    onclick="return confirm('Are you sure you want to cancel this event?')">
+                Cancel Event
+            </button>
+
+        </form>
+    {% else %}
+        <p><strong>Status:</strong> Cancelled</p>
+    {% endif %}
+
+{% else %}
+
+    <a href="{{ url_for('book_event', event_id=event.event_id) }}"
+       class="btn">
+        Book Now
+    </a>
+
+{% endif %}
+        </div>
+
+        {% else %}
+
+        <p>No events available currently.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

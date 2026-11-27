@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Chatbot - EventAI{% endblock %}
+
+{% block content %}
+
+<section class="chatbot-section">
+
+    <div class="chatbot-container">
+
+        <div class="chatbot-header">
+            <h2>EventAI Assistant</h2>
+            <p>Your Smart Event Management Assistant</p>
+        </div>
+
+        <div class="chatbot-messages" id="chatMessages">
+
+            <div class="bot-message">
+                Hello! Welcome to EventAI. How can I help you with events today?
+            </div>
+
+        </div>
+
+        <div class="chatbot-input-area">
+
+            <input
+                type="text"
+                id="userMessage"
+                placeholder="Ask me about events..."
+            >
+
+            <button type="button" id="sendButton">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+{% endblock %}

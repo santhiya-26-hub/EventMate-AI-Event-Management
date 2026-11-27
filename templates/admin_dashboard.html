@@ -1,0 +1,264 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | EventMate{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <h1>Admin Dashboard</h1>
+    <p>Welcome to EventMate Admin Panel</p>
+
+    <!-- Existing KPI Cards -->
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <h3>Total Events</h3>
+            <h2>{{ total_events }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Registered Users</h3>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Bookings</h3>
+            <h2>{{ total_bookings }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Available Seats</h3>
+            <h2>{{ available_seats }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Existing Dashboard Buttons -->
+    <div class="dashboard-actions">
+
+        <a href="{{ url_for('add_event') }}" class="btn">
+            Add New Event
+        </a>
+
+        <a href="{{ url_for('events') }}" class="btn">
+            View All Events
+        </a>
+
+        <a href="{{ url_for('view_users') }}" class="btn">
+            View Registered Users
+        </a>
+
+    </div>
+
+    <!-- Advanced Analytics -->
+    <h2 class="analytics-heading">Advanced Admin Analytics</h2>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Top 5 Events - Booking Analysis</h3>
+            <div class="chart-container">
+                <canvas id="eventChart"></canvas>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Category-wise Booking Analysis</h3>
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Monthly Revenue Analysis</h3>
+            <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Seat Availability Analysis</h3>
+            <div class="chart-container">
+                <canvas id="seatChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+.analytics-heading {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.analytics-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    min-width: 0;
+}
+
+.analytics-card h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+@media (max-width: 768px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+
+<div id="chartData"
+     data-event-labels="{{ event_analysis | map(attribute='event_name') | list | tojson | forceescape }}"
+     data-event-values="{{ event_analysis | map(attribute='total_tickets') | list | tojson | forceescape }}"
+     data-category-labels="{{ category_analysis | map(attribute='category') | list | tojson | forceescape }}"
+     data-category-values="{{ category_analysis | map(attribute='total_tickets') | list | tojson | forceescape }}"
+     data-revenue-labels="{{ revenue_analysis | map(attribute='month') | list | tojson | forceescape }}"
+     data-revenue-values="{{ revenue_analysis | map(attribute='revenue') | list | tojson | forceescape }}"
+     data-booked-seats="{{ booked_seats }}"
+     data-available-seats="{{ available_seats }}">
+</div>
+
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    
+    // Get chart data from HTML
+    const chartElement = document.getElementById("chartData");
+
+    const eventLabels = JSON.parse(chartElement.dataset.eventLabels);
+    const eventData = JSON.parse(chartElement.dataset.eventValues);
+
+    const categoryLabels = JSON.parse(chartElement.dataset.categoryLabels);
+    const categoryData = JSON.parse(chartElement.dataset.categoryValues);
+
+    const revenueLabels = JSON.parse(chartElement.dataset.revenueLabels);
+    const revenueData = JSON.parse(chartElement.dataset.revenueValues);
+
+    const bookedSeats = Number(chartElement.dataset.bookedSeats);
+    const availableSeats = Number(chartElement.dataset.availableSeats);
+
+
+
+
+
+
+
+    // Event-wise Booking Chart
+    new Chart(document.getElementById("eventChart"), {
+        type: "bar",
+        data: {
+            labels: eventLabels,
+            datasets: [{
+                label: "Confirmed Tickets",
+                data: eventData,
+                backgroundColor: "#6c5ce7"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+
+    // Category-wise Booking Chart
+    new Chart(document.getElementById("categoryChart"), {
+        type: "pie",
+        data: {
+            labels: categoryLabels,
+            datasets: [{
+                label: "Confirmed Tickets",
+                data: categoryData,
+                backgroundColor: [
+                    "#6c5ce7",
+                    "#00b894",
+                    "#fdcb6e",
+                    "#e17055",
+                    "#0984e3",
+                    "#e84393"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+
+    // Monthly Revenue Chart
+    new Chart(document.getElementById("revenueChart"), {
+        type: "line",
+        data: {
+            labels: revenueLabels,
+            datasets: [{
+                label: "Revenue (₹)",
+                data: revenueData,
+                borderColor: "#00b894",
+                backgroundColor: "rgba(0,184,148,0.15)",
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+
+    // Seat Availability Chart
+    new Chart(document.getElementById("seatChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Booked Seats", "Available Seats"],
+            datasets: [{
+                data: [bookedSeats, availableSeats],
+                backgroundColor: ["#6c5ce7", "#00b894"]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+</script>
+
+{% endblock %}

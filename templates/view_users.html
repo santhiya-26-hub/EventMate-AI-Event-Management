@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registered Users | EventMate{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <h1>Registered Users</h1>
+    <p>View all users registered in EventMate</p>
+
+    <div class="dashboard-card">
+
+        <h3>Total Registered Users: {{ users|length }}</h3>
+
+        <div style="overflow-x: auto;">
+
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+
+                <thead>
+                    <tr style="background-color: #182848; color: white;">
+                        <th style="padding: 12px;">User ID</th>
+                        <th style="padding: 12px;">Full Name</th>
+                        <th style="padding: 12px;">Email</th>
+                        <th style="padding: 12px;">Phone</th>
+                        <th style="padding: 12px;">Total Seats Booked</th>
+                        <th style="padding: 12px;">Role</th>
+                        <th style="padding: 12px;">Registered Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr style="text-align: center; border-bottom: 1px solid #ddd;">
+
+                        <td style="padding: 12px;">{{ user.user_id }}</td>
+                        <td style="padding: 12px;">{{ user.full_name }}</td>
+                        <td style="padding: 12px;">{{ user.email }}</td>
+                        <td style="padding: 12px;">{{ user.phone or 'N/A' }}</td>
+                        <td style="padding: 12px;">{{ user.total_seats_booked }}</td>
+                        <td style="padding: 12px;">{{ user.role }}</td>
+                        <td style="padding: 12px;">{{ user.created_at }}</td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" style="padding: 20px; text-align: center;">
+                            No registered users found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+
+</section>
+
+{% endblock %}

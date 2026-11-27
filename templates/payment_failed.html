@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}Payment Failed | EventMate{% endblock %}
+
+{% block content %}
+
+<style>
+.failed-container {
+    max-width: 550px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.failed-icon {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    border-radius: 50%;
+    background: #fdeaea;
+    color: #dc3545;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.failed-container h1 {
+    color: #dc3545;
+}
+
+.failed-container p {
+    color: #666;
+}
+
+.retry-button {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #5b45d6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.retry-button:hover {
+    background: #4432ad;
+}
+</style>
+
+<div class="failed-container">
+
+    <div class="failed-icon">✕</div>
+
+    <h1>Payment Failed!</h1>
+
+    <p>
+        Your demo payment was unsuccessful.
+    </p>
+
+    <p>
+        Your booking is still pending.
+        No seats have been deducted.
+    </p>
+
+    <p>
+        You can retry your payment.
+    </p>
+
+    <a class="retry-button"
+       href="{{ url_for('payment', booking_id=booking.booking_id) }}">
+        Retry Payment
+    </a>
+
+    <br><br>
+
+    <a href="{{ url_for('events') }}">
+        Back to Events
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add New Event | EventAI{% endblock %}
+
+{% block content %}
+
+<style>
+.add-event-section {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+}
+
+.add-event-section h2 {
+    text-align: center;
+    color: #263b80;
+    margin-bottom: 30px;
+}
+
+.event-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4056a1;
+    box-shadow: 0 0 4px rgba(64,86,161,0.25);
+}
+
+.form-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.submit-btn {
+    grid-column: span 2;
+    padding: 14px;
+    background: #354b96;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #263b80;
+}
+
+@media (max-width: 600px) {
+    .event-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width,
+    .submit-btn {
+        grid-column: span 1;
+    }
+
+    .add-event-section {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="add-event-section">
+
+    <h2>Add New Event</h2>
+
+
+    <div style="margin-bottom: 20px;">
+    <a href="{{ url_for('events') }}"
+       style="text-decoration: none;
+              background: #6c757d;
+              color: white;
+              padding: 10px 18px;
+              border-radius: 6px;
+              display: inline-block;">
+        ← Back to Events
+    </a>
+</div>
+
+    <form method="POST"
+          action="{{ url_for('add_event') }}"
+          class="event-form">
+
+        <div class="form-group full-width">
+            <label>Event Name</label>
+            <input type="text" name="event_name"
+                   placeholder="Enter event name" required>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Enter event description"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <input type="text" name="category"
+                   placeholder="e.g. Technology">
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location"
+                   placeholder="Enter event location" required>
+        </div>
+
+        <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" name="event_date" required>
+        </div>
+
+        <div class="form-group">
+            <label>Event Time</label>
+            <input type="time" name="event_time" required>
+        </div>
+
+        <div class="form-group">
+            <label>Ticket Price (₹)</label>
+            <input type="number" name="ticket_price"
+                   step="0.01" min="0"
+                   placeholder="Enter ticket price" required>
+        </div>
+
+        <div class="form-group">
+            <label>Total Seats</label>
+            <input type="number" name="total_seats"
+                   min="1" placeholder="Enter total seats" required>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Image URL (Optional)</label>
+            <input type="url" name="image_url"
+                   placeholder="Paste event image URL">
+        </div>
+
+        <button type="submit" class="submit-btn">
+            + Add Event
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
